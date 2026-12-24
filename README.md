@@ -8,6 +8,7 @@
 本仓库是 Autoqqpet 的**发行仓库**，只提供安装包、Zygisk 模块包与发行说明，**不包含源码**。源码仓库保持私有。
 
 本项目由 `iNewWay` 基于原作者 [Juwan-Hwang/Autoqqpet](https://github.com/Juwan-Hwang/Autoqqpet) 维护改进，上游许可与免责声明继续适用。
+借鉴了 [https://github.com/As-Care/Autoqqpet](https://github.com/As-Care/Autoqqpet) 的 Zygisk 零 Hook 方案。
 
 ---
 
@@ -29,10 +30,11 @@
 
 ### 当前版本：2.0.0
 
+- 应用包名改为 `com.inewway.autoqqpet`，可与原作者官方包 `com.juwanh.autoqqpet` 同时安装。
 - 全新的 2.0 **液态玻璃视觉方案**：首页、设置、排班、诊断、弹窗与分享长图整体换新。
 - 开关、按钮、输入框、选择器、选项框、弹窗和底部面板全部重做，高不透明度磨砂玻璃更清晰易读。
-- 首页下拉补读、页面切换、轻提示等动效统一重做。
-- 今日战绩分享长图同步采用液态玻璃风格。
+- 被雇工作进度、PK 统计、外出任务实收与告警提示修复；今日战绩分享长图改为圆角并提升清晰度。
+- 更新检查默认使用 GitHub 发行源，无响应时自动临时切换到备用源。
 
 查看 [v2.0.0 完整发行说明](https://github.com/iNewWay/Autoqqpet-Release/releases/tag/v2.0.0)。
 
@@ -45,14 +47,14 @@
   - **LSPosed**（或 Vector）。
 - 已安装并登录手机 QQ。
 - 建议将 **QQ** 与 **Autoqqpet** 的电池策略设为「无限制」，并在最近任务中锁定，避免后台被系统清理。
-- Autoqqpet 的包名为 `com.juwanh.autoqqpet`。如果之前装过原版或其他签名不同的包，需要先卸载旧包再安装。
+- Autoqqpet 的包名为 `com.inewway.autoqqpet`，与原作者官方包 `com.juwanh.autoqqpet` 不同，可以同时安装。旧包名的设置不会自动带过来；从旧包切换时，请先在旧版中保存可导出的配置，装好本版后再恢复或重新配置。
 
 > 两条注入路线**任选其一，不要同时启用**。
 
 ### 方式一：Zygisk 路线
 
 1. 安装对应版本的 APK。
-2. 在 Magisk / KernelSU / SukiSU 等 Root 管理器中刷入 `autoqqpet-zygisk-<版本>.zip`（首次安装时）。
+2. 在 Magisk / KernelSU / SukiSU 等 Root 管理器中刷入 `autoqqpet-zygisk-<版本>.zip`（本版模块改为加载新包名，旧模块用户也必须刷入本版模块）。
 3. 按管理器提示重启手机。
 4. 打开 Autoqqpet，确认模块工作正常。
 
@@ -67,12 +69,12 @@
 
 ## 升级与模块说明
 
-- 新版本可直接覆盖安装 APK，设置和账号档案都会保留。
+- 同一包名的新版本可直接覆盖安装 APK，设置和账号档案都会保留。
+- 本版包名改为 `com.inewway.autoqqpet`，与旧包 `com.juwanh.autoqqpet` 不能直接覆盖升级；旧包设置不会自动带过来，请先备份可导出的配置，安装本版后再恢复或重新配置。
 - 安装或升级完成后，需要**彻底重启 QQ 进程**，模块才会加载新代码。
 - 卸载 Autoqqpet 会清除本地模块设置与当日进度；切换原版或其他分支前请注意。
-- **Zygisk 模块要不要每版重刷，以对应 Release 的「模块更新特别说明」为准。**
-  - 截至 2.0.0，Zygisk 模块的加载代码自 **v1.4.1** 起没有变化；已经刷过 v1.4.1 或更新版本模块的用户，升级时只需覆盖安装 APK 并重启 QQ 进程，不需要每版重刷。
-  - 全新安装或首次使用 Zygisk 路线，刷入当前版本的 `autoqqpet-zygisk-<版本>.zip` 即可。
+- **本版 Zygisk 模块已改为从新包名读取代码，必须刷入随本版提供的 `autoqqpet-zygisk-2.0.0.zip` 并重启手机；旧模块无法加载本版 App。**
+- 全新安装或首次使用 Zygisk 路线，刷入当前版本的 `autoqqpet-zygisk-<版本>.zip` 即可。
 
 ---
 
@@ -89,10 +91,10 @@
 
 ## 与原版的关系
 
-- 包名仍为 `com.juwanh.autoqqpet`，与原版（包括 LSPosed 商店中的条目）**互斥**，不能同时安装；从原版切换过来必须先卸载。
+- 包名已改为 `com.inewway.autoqqpet`，与原作者官方包 `com.juwanh.autoqqpet`（包括 LSPosed 商店中的条目）不同，可以同时安装；建议同一时间只启用一套注入。
 - 本仓库的 APK 为本分支自行构建的自签名包，**不是原作者官方包**，也不以“官方版”名义分发。
 - 源码许可沿用上游 [PolyForm Noncommercial License 1.0.0](https://github.com/Juwan-Hwang/Autoqqpet)，仅限非商业用途。
-- 所有版本使用同一签名，后续可直接覆盖升级，保留设置与账号档案。
+- 自 2.0.0 改包名起，所有版本使用同一签名，后续可直接覆盖升级，保留设置与账号档案。
 
 ---
 
