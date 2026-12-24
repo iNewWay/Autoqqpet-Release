@@ -9,7 +9,7 @@
 
 本项目由 `iNewWay` 基于原作者 [Juwan-Hwang/Autoqqpet](https://github.com/Juwan-Hwang/Autoqqpet) 维护改进，上游许可与免责声明继续适用。
 
-借鉴了 [As-Care/Autoqqpet](https://github.com/As-Care/Autoqqpet) 的 Zygisk 零 Hook 方案。
+本项目借鉴了 [As-Care/Autoqqpet](https://github.com/As-Care/Autoqqpet) 的 Zygisk 零 Hook 方案。
 
 ---
 
