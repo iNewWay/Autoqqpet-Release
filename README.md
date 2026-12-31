@@ -110,9 +110,11 @@
 
 ## 反馈
 
-请通过本仓库 [Issues](https://github.com/iNewWay/Autoqqpet-Release/issues) 反馈，并尽量附上：
+推荐在 App 的「运行诊断 → 反馈」里点「写反馈」：选好问题 / 建议 / 其他，填上标题和描述，会自动带上版本、设备和脱敏后的运行快照，然后跳到本仓库的 [Issues](https://github.com/iNewWay/Autoqqpet-Release/issues) 并预填好内容，检查后再点提交。
 
-- 版本号（如 `v2.0.2`）与 APK 文件名里的短哈希；
+也可以直接在本仓库新建 Issue，并尽量附上：
+
+- 版本号（如 `v2.1.1`）与 APK 文件名里的短哈希；
 - 设备型号、系统版本；
 - 注入路线（Zygisk / LSPosed）及对应框架版本；
 - 复现步骤与相关日志 / 截图。
